@@ -1,0 +1,17 @@
+#!/bin/bash
+
+APP=$1
+
+echo "Building Docker image..."
+
+docker build -t $APP .
+
+echo "Applying Kubernetes deployment..."
+
+kubectl apply -f templates/deployment.yaml
+
+echo "Applying Kubernetes service..."
+
+kubectl apply -f templates/service.yaml
+
+echo "Deployment completed"

@@ -1,0 +1,26 @@
+#!/bin/bash
+
+COMMAND=$1
+APP_NAME=$2
+
+case $COMMAND in
+deploy)
+    bash commands/deploy.sh $APP_NAME
+    ;;
+status)
+    bash commands/status.sh $APP_NAME
+    ;;
+logs)
+    bash commands/logs.sh $APP_NAME
+    ;;
+delete)
+    bash commands/delete.sh $APP_NAME
+    ;;
+*)
+    echo "Usage:"
+    echo "kdeploy deploy <app>"
+    echo "kdeploy status <app>"
+    echo "kdeploy logs <app>"
+    echo "kdeploy delete <app>"
+    ;;
+esac
